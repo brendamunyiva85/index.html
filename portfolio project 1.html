@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brenda Ndeto - Portfolio</title>
+
+  <style>
+    /* =====================
+       GENERAL STYLES
+    ======================*/
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: "Poppins", sans-serif;
+      background: #f5fff5;
+      color: #222;
+      display: flex;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* =====================
+       SIDEBAR
+    ======================*/
+    .sidebar {
+      width: 260px;
+      height: 100vh;
+      background: #fff;
+      position: fixed;
+      left: 0;
+      top: 0;
+      box-shadow: 2px 0 8px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1rem;
+    }
+
+    .sidebar h2 {
+      color: #2e8b57;
+      margin-top: 12px;
+      margin-bottom: 18px;
+      font-size: 1.25rem;
+    }
+
+    .nav-links {
+      list-style: none;
+      width: 100%;
+    }
+
+    .nav-links li {
+      margin: 10px 0;
+    }
+
+    .nav-links a {
+      display: block;
+      padding: 0.6rem 1rem;
+      border-radius: 6px;
+      font-weight: 600;
+      transition: all 0.18s;
+    }
+
+    .nav-links a:hover {
+      background: #2e8b57;
+      color: #fff;
+    }
+
+    .theme-toggle {
+      margin-top: auto;
+      margin-bottom: 8px;
+      padding: 0.6rem 1rem;
+      border-radius: 6px;
+      background: #2e8b57;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .theme-toggle:hover {
+      background: #3da368;
+    }
+
+    /* =====================
+       MAIN CONTENT
+    ======================*/
+    main {
+      margin-left: 260px;
+      flex: 1;
+      padding: 28px 40px;
+    }
+
+    /* =====================
+       PROFILE PHOTO
+    ======================*/
+    .profile-center {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      margin-top: 18px;
+      margin-bottom: 26px;
+    }
+
+    .profile-pic {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 5px solid #2e8b57;
+      background: #eaf7ee;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .profile-pic img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* =====================
+       SECTIONS
+    ======================*/
+    section {
+      min-height: 72vh;
+      padding: 28px 0;
+      border-bottom: 1px solid #e6efe6;
+      display: flex;
+      align-items: flex-start;
+    }
+
+    section .left-col {
+      max-width: 760px;
+    }
+
+    section h1 {
+      color: #2e8b57;
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    p {
+      line-height: 1.6;
+      color: #1d1d1d;
+    }
+
+    /* =====================
+       BUTTONS
+    ======================*/
+    .btn {
+      display: inline-block;
+      padding: 0.7rem 1.25rem;
+      border-radius: 6px;
+      background: #2e8b57;
+      color: #fff;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+
+    .btn:hover {
+      background: #3da368;
+    }
+
+    /* =====================
+       DARK MODE
+    ======================*/
+    body.dark-mode {
+      background: #07110b;
+      color: #e8f7ee;
+    }
+
+    body.dark-mode .sidebar {
+      background: #0f2017;
+      color: #e8f7ee;
+    }
+
+    body.dark-mode .nav-links a {
+      color: #e8f7ee;
+    }
+
+    body.dark-mode .nav-links a:hover {
+      background: #e8f7ee;
+      color: #0f2017;
+    }
+
+    body.dark-mode .theme-toggle {
+      background: #e8f7ee;
+      color: #0f2017;
+    }
+
+    body.dark-mode p {
+      color: #dbeee0;
+    }
+
+    /* =====================
+       RESPONSIVE DESIGN
+    ======================*/
+    @media (max-width: 800px) {
+      .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+        justify-content: space-around;
+        padding: 12px;
+      }
+
+      .sidebar h2 {
+        display: none;
+      }
+
+      main {
+        margin-left: 0;
+        padding: 18px;
+      }
+
+      .profile-center {
+        margin-top: 8px;
+        margin-bottom: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div style="height: 86px;"></div>
+    <h2>Brenda Ndeto</h2>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="theme-toggle" id="theme-toggle">🌙 Dark Mode</button>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main>
+    <!-- PROFILE PHOTO -->
+    <div class="profile_center">
+      <div class="profile-pic">
+        <!-- Replace the src below with your real photo -->
+        <img src="C:\Users\USER\Downloads\Cool Profile Pictures Instagram.jpg" alt="Brenda Ndeto">
+      </div>
+    </div>
+
+    <!-- HOME -->
+    <section id="home">
+      <div class="left-col">
+        <h1>Welcome</h1>
+        <p>Hello! I’m <strong>Brenda Ndeto</strong>, a passionate Web Developer dedicated to building responsive,
+          modern and user-friendly websites. I focus on clean code, performance, and delightful user experiences.</p>
+        <button class="btn" id="view-cv">📄 View CV</button>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="left-col">
+        <h1>Skills</h1>
+        <p>
+          • HTML5, CSS3, JavaScript<br>
+          • React.js & Node.js<br>
+          • Responsive Web Design & Accessibility<br>
+          • Git & GitHub<br>
+          • UI/UX Design Principles
+        </p>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="left-col">
+        <h1>Projects</h1>
+        <p>
+          <strong>Portfolio Website</strong> — Responsive personal portfolio with theme toggle.<br><br>
+          <strong>E-commerce App</strong> — React-based store with payment integration.<br><br>
+          <strong>Blog Platform</strong> — Full-stack blog using Node.js and MongoDB.
+        </p>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="left-col">
+        <h1>Contact</h1>
+        <p>
+          📧 Email: <a href="mailto:brendamunyiva@gmail.com">brendamunyiva@gmail.com</a><br>
+          📞 Phone: <a href="tel:+254768413005">0768 413 005</a><br>
+          🌍 Location: Nairobi, Kenya
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* =====================
+       THEME TOGGLE
+    ======================*/
+    const themeToggle = document.getElementById('theme-toggle');
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark-mode');
+      themeToggle.textContent =
+        document.body.classList.contains('dark-mode')
+          ? '☀️ Bright Mode'
+          : '🌙 Dark Mode';
+    });
+
+    /* =====================
+       VIEW CV
+    ======================*/
+    document.getElementById('view-cv').addEventListener('click', () => {
+      const cvWindow = window.open("", "_blank");
+      cvWindow.document.write(`
+        <html>
+        <head>
+          <title>Brenda Ndeto - CV</title>
+          <style>
+            body {
+              font-family: Poppins, sans-serif;
+              margin: 0;
+              padding: 0;
+              line-height: 1.6;
+              color: #222;
+              background: #fff;
+            }
+            h1, h2 { color: #2e8b57; margin-bottom: 8px; }
+            h1 {
+              text-align: center;
+              padding: 24px 0;
+              margin: 0;
+              font-size: 2.2rem;
+              border-bottom: 3px solid #2e8b57;
+            }
+            .container { display: flex; flex-wrap: wrap; padding: 20px; }
+            .left, .right { padding: 20px; }
+            .left { flex: 1 1 35%; background: #f2faf5; }
+            .right { flex: 1 1 65%; }
+            .contact { text-align: center; margin-bottom: 30px; }
+            .section { margin-bottom: 24px; }
+            hr { margin: 20px 0; border: none; border-top: 2px solid #2e8b57; }
+            ul { padding-left: 18px; }
+          </style>
+        </head>
+        <body>
+          <h1>Brenda Ndeto</h1>
+          <div class="container">
+            <div class="left">
+              <div class="contact">
+                <p><strong>Email:</strong> brendamunyiva@gmail.com<br/>
+                   <strong>Phone:</strong> 0768 413 005<br/>
+                   <strong>Location:</strong> Nairobi, Kenya</p>
+              </div>
+              <div class="section">
+                <h2>Skills</h2>
+                <ul>
+                  <li>HTML5, CSS3, JavaScript</li>
+                  <li>React.js & Node.js</li>
+                  <li>Responsive Web Design</li>
+                  <li>Git & GitHub</li>
+                  <li>UI/UX Design Principles</li>
+                </ul>
+              </div>
+              <div class="section">
+                <h2>Education</h2>
+                <p>Diploma in Information Technology<br/>
+                   [Your Institution]</p>
+              </div>
+            </div>
+
+            <div class="right">
+              <div class="section">
+                <h2>Profile Summary</h2>
+                <p>Passionate Web Developer specializing in modern, responsive, and user-friendly web applications. Skilled in front-end and back-end development with a strong eye for design and performance optimization. Proven experience building projects using React, Node.js, and deploying production-ready applications.</p>
+              </div>
+              <div class="section">
+                <h2>Experience</h2>
+                <p><strong>Freelance Web Developer</strong> (2023 – Present)<br/>
+                   • Built responsive websites for local businesses.<br/>
+                   • Improved site performance and user experience.<br/><br/>
+                   <strong>Intern – XYZ Tech Solutions</strong> (2022)<br/>
+                   • Assisted in building e-commerce features and API integrations.</p>
+              </div>
+              <div class="section">
+                <h2>Projects</h2>
+                <ul>
+                  <li><strong>Portfolio Website</strong> – Personal responsive portfolio with dark/light mode.</li>
+                  <li><strong>E-commerce App</strong> – React-based store with secure payment integration.</li>
+                  <li><strong>Blog Platform</strong> – Full-stack blogging platform using Node.js and MongoDB.</li>
+                </ul>
+              </div>
+              <div class="section">
+                <h2>References</h2>
+                <p>Available upon request.</p>
+              </div>
+            </div>
+          </div>
+        </body>
+        </html>
+      `);
+      cvWindow.document.close();
+    });
+  </script>
+</body>
+</html>
